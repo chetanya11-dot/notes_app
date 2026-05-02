@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoteKeeper</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">✦</span>
+      <span class="logo-text">NoteKeeper</span>
+    </div>
+    <p class="tagline">Your thoughts, organised.</p>
+  </header>
+
+  
+  <main>
+
+   
+    <section class="form-panel" id="formPanel">
+      <h2 class="panel-title" id="formTitle">New Note</h2>
+
+      
+      <div id="toast" class="toast hidden"></div>
+
+      <div class="form-group">
+        <label for="noteTitle">Title</label>
+        <input type="text" id="noteTitle" placeholder="Give your note a title…" maxlength="100" />
+      </div>
+
+      <div class="form-group">
+        <label for="noteDesc">Description</label>
+        <textarea id="noteDesc" placeholder="Write your note here…" rows="5" maxlength="2000"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary" id="submitBtn" onclick="submitNote()">
+          Add Note
+        </button>
+        <button class="btn btn-ghost hidden" id="cancelBtn" onclick="cancelEdit()">
+          Cancel
+        </button>
+      </div>
+    </section>
+
+    
+    <section class="notes-panel">
+
+      
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search notes by title…" oninput="searchNotes()" />
+      </div>
+
+      
+      <p class="notes-count" id="notesCount"></p>
+
+      
+      <div class="notes-grid" id="notesGrid">
+        
+      </div>
+
+      
+      <div class="empty-state hidden" id="emptyState">
+        <span class="empty-icon">📝</span>
+        <p>No notes yet. Add your first note!</p>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
